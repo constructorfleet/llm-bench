@@ -14,9 +14,9 @@ except Exception:
 _NV_OK = False
 pynvml = None
 if not (os.environ.get('LLM_BENCH_SKIP_GPU') == '1'):
-    # prefer newer package name if available
+    # try to initialize NVML if available; prefer nvidia-ml-py, fall back to pynvml
     try:
-        import nvidia_ml_py as nvml_pkg  # type: ignore
+        import nvidia_ml_py as nvml_pkg  # preferred package
         try:
             nvml_pkg.nvmlInit()
             pynvml = nvml_pkg
@@ -25,7 +25,6 @@ if not (os.environ.get('LLM_BENCH_SKIP_GPU') == '1'):
             _NV_OK = False
     except Exception:
         try:
-            # suppress deprecation FutureWarning from pynvml package if present
             import warnings
             with warnings.catch_warnings():
                 warnings.simplefilter('ignore', FutureWarning)
@@ -75,7 +74,7 @@ class ResourceMonitor:
             except Exception:
                 p = None
         nv_dev = None
-        if _NV_OK:
+        if _NV_OK and pynvml:
             try:
                 nv_dev = pynvml.nvmlDeviceGetHandleByIndex(self.gpu_index)
             except Exception:
@@ -99,10 +98,14 @@ class ResourceMonitor:
                     cpu = 0.0
                 mem = 0.0
             gpu_util = vram = None
-            if nv_dev:
-                util = pynvml.nvmlDeviceGetUtilizationRates(nv_dev)
-                memi = pynvml.nvmlDeviceGetMemoryInfo(nv_dev)
-                gpu_util = float(util.gpu)
-                vram = float(memi.used) / (1024**2)
+            if nv_dev and pynvml and _NV_OK:
+                try:
+                    util = pynvml.nvmlDeviceGetUtilizationRates(nv_dev)
+                    memi = pynvml.nvmlDeviceGetMemoryInfo(nv_dev)
+                    gpu_util = float(getattr(util, 'gpu', 0.0))
+                    vram = float(getattr(memi, 'used', 0)) / (1024**2)
+                except Exception:
+                    gpu_util = None
+                    vram = None
             self.samples.append(Sample(time.time(), cpu, mem, gpu_util, vram))
             time.sleep(self.interval_s)

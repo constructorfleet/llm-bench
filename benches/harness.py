@@ -147,19 +147,22 @@ async def run_bench(config_path: str):
     }
     # Custom percentiles
     # safe summary computation if pandas isn't available
-    if df is not None:
+    if df is not None and len(df) > 0:
         qtiles = df['latency_s'].quantile([0.5, 0.95]).to_dict() if 'latency_s' in df else {}
-        n_samples = len(df)
+        n_samples = int(len(df))
         latency_mean = float(df['latency_s'].mean()) if 'latency_s' in df else None
-        latency_p50 = float(qtiles.get(0.5)) if qtiles else None
-        latency_p95 = float(qtiles.get(0.95)) if qtiles else None
-        throughput = len(df) / df['latency_s'].sum() if 'latency_s' in df else None
-        em_mean = float(df['em'].mean()) if 'em' in df else None
-        f1_mean = float(df['f1'].mean()) if 'f1' in df else None
-        acc_mean = float(df['acc'].mean()) if 'acc' in df else None
-        bleu_mean = float(df['bleu'].mean()) if 'bleu' in df else None
-        rouge_mean = float(df['rougeL'].mean()) if 'rougeL' in df else None
-        tokens_mean = float(df['eval_count'].mean()) if 'eval_count' in df else None
+        latency_p50 = float(qtiles.get(0.5)) if qtiles and qtiles.get(0.5) is not None else None
+        latency_p95 = float(qtiles.get(0.95)) if qtiles and qtiles.get(0.95) is not None else None
+        try:
+            throughput = len(df) / float(df['latency_s'].sum()) if 'latency_s' in df and df['latency_s'].sum() else None
+        except Exception:
+            throughput = None
+        em_mean = float(df['em'].mean()) if 'em' in df and df['em'].count() > 0 else None
+        f1_mean = float(df['f1'].mean()) if 'f1' in df and df['f1'].count() > 0 else None
+        acc_mean = float(df['acc'].mean()) if 'acc' in df and df['acc'].count() > 0 else None
+        bleu_mean = float(df['bleu'].mean()) if 'bleu' in df and df['bleu'].count() > 0 else None
+        rouge_mean = float(df['rougeL'].mean()) if 'rougeL' in df and df['rougeL'].count() > 0 else None
+        tokens_mean = float(df['eval_count'].mean()) if 'eval_count' in df and df['eval_count'].count() > 0 else None
     else:
         n_samples = len(results)
         latency_mean = latency_p50 = latency_p95 = throughput = None

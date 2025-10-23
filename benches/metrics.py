@@ -16,9 +16,17 @@ NORMALIZERS = {
     "lower_strip": lambda s: s.lower().strip(),
 }
 
-def normalize(s: str, kind: Optional[str]) -> str:
+
+def normalize(s: Optional[str], kind: Optional[str]) -> str:
+    """Normalize a string safely. Treat None as empty string."""
+    if s is None:
+        s = ""
     fn = NORMALIZERS.get(kind)
-    return fn(s) if fn else s
+    try:
+        return fn(s) if fn else s
+    except Exception:
+        # if normalization fails, return the original string
+        return s
 
 def exact_match(pred: str, gold: str, norm: Optional[str]) -> float:
     return 1.0 if normalize(pred, norm) == normalize(gold, norm) else 0.0
@@ -50,12 +58,17 @@ def rouge_l(pred: str, gold: str) -> Optional[float]:
     scorer = rouge_scorer.RougeScorer(['rougeL'], use_stemmer=True)
     return scorer.score(gold, pred)['rougeL'].fmeasure
 
-def mc_accuracy(pred: str, answer: str, choices: List[str], norm: Optional[str]) -> float:
+def mc_accuracy(pred: Optional[str], answer: Optional[str], choices: List[str], norm: Optional[str]) -> float:
     p = normalize(pred, norm)
+    if not choices:
+        return 0.0
     candidates = [normalize(c, norm) for c in choices]
     # greedy: pick exact first, else contains
     if p in candidates:
         return 1.0 if p == normalize(answer, norm) else 0.0
-    # fuzzy contains: prefer exact, then check if candidate is substring of pred or pred is substring of candidate
-    best = max(candidates, key=lambda c: ((c in p) or (p in c), -abs(len(c)-len(p))))
+    # fuzzy contains: prefer candidate contained in pred or vice versa, then length closeness
+    try:
+        best = max(candidates, key=lambda c: ((c in p) or (p in c), -abs(len(c) - len(p))))
+    except Exception:
+        best = candidates[0]
     return 1.0 if best == normalize(answer, norm) else 0.0
