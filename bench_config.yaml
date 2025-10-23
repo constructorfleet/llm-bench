@@ -1,0 +1,22 @@
+run_name: demo_mock
+provider:
+  kind: mock
+io:
+  dataset_path: datasets/qa_tiny.jsonl
+  output_prefix: reports/demo_mock
+prompt:
+  system: "You are a concise assistant."
+  template: |
+    Answer the question. If unknown, say "unknown".
+    Q: {input}
+    A:
+limits:
+  max_samples: 10
+  timeout_s: 60
+load:
+  batch_size: 1
+  concurrency: 2
+metrics:
+  bleu: false
+  rougeL: false
+  normalization: "lower_strip"
