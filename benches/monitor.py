@@ -11,16 +11,19 @@ except Exception:
     psutil = None  # type: ignore
     _PS_OK = False
 
-try:
-    import pynvml
+_NV_OK = False
+pynvml = None
+if not (os.environ.get('LLM_BENCH_SKIP_GPU') == '1'):
     try:
-        pynvml.nvmlInit()
-        _NV_OK = True
+        import pynvml
+        try:
+            pynvml.nvmlInit()
+            _NV_OK = True
+        except Exception:
+            _NV_OK = False
     except Exception:
+        pynvml = None  # type: ignore
         _NV_OK = False
-except Exception:
-    pynvml = None  # type: ignore
-    _NV_OK = False
 
 
 @dataclass
