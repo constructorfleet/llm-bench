@@ -113,8 +113,18 @@ async def run_bench(config_path: str):
         )
         for i in range(cfg.load.get('concurrency', 1))
     ]
-    await asyncio.gather(*workers)
-    mon.stop()
+    try:
+        await asyncio.gather(*workers)
+    except KeyboardInterrupt:
+        # ensure monitor and workers are stopped on Ctrl-C
+        for w in workers:
+            w.cancel()
+        raise
+    finally:
+        try:
+            mon.stop()
+        except Exception:
+            pass
 
     # write per-sample
     out_prefix = cfg.io['output_prefix']
