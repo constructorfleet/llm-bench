@@ -1,0 +1,103 @@
+Business Source License 1.1
+
+Copyright (C) 2025 ConstructorFleet L.L.C.
+
+Change Date: 2029-01-01
+Change License: Apache License, Version 2.0
+
+This Business Source License 1.1 (the "License") governs the use of the
+software (the "Software") made available with this License. By using the
+Software, you agree to the terms of this License. If you do not agree to
+these terms, do not use the Software.
+
+1. Definitions
+
+"Licensor" means the copyright owner(s) who distribute the Software under
+this License.
+
+"You" (or "Your") means an individual or a legal entity exercising rights
+under this License who has accepted the terms here.
+
+"Change Date" means the date specified above, on which the License will
+automatically convert to the Change License.
+
+"Change License" means the license identified above (Apache License, Version
+2.0) that will apply to the Software after the Change Date.
+
+"Covered Code" means the original work of authorship and any modifications
+or additions to the Software that are subject to this License.
+
+2. Grant of Rights (Time-limited License)
+
+Subject to the terms and conditions of this License, and until the Change
+Date, Licensor hereby grants You a non-exclusive, non-transferable,
+non-sublicensable, worldwide license to use, reproduce, display, and
+perform the Covered Code solely for Your internal business purposes and for
+any other rights specifically granted in Section 3 (Additional Use Rights).
+
+Except as expressly stated in this License, Licensor reserves all other
+rights in the Covered Code.
+
+3. Additional Use Rights
+
+Unless expressly granted in writing by Licensor, the rights granted above do
+not include any right to: (a) provide the Covered Code or any derivative
+works as a service, or make the Covered Code available to third parties for
+their use as a software-as-a-service (SaaS), platform-as-a-service (PaaS), or
+similar offerings; (b) grant rights to third parties to use the Covered Code
+or modifications thereof; or (c) distribute copies of the Covered Code outside
+of Your organization, except as permitted by this License.
+
+4. Redistribution and Derivative Works
+
+You may create and use derivative works for Your internal purposes. Any
+distribution of the Covered Code, in source or object form, outside of Your
+organization is prohibited prior to the Change Date unless Licensor has
+expressly granted permission in writing. After the Change Date, Covered Code
+will be governed by the Change License and may be used and redistributed under
+the terms of that license.
+
+5. Proprietary Notices
+
+You must retain, in all copies of the Covered Code, all copyright and other
+proprietary notices, including this License, except to the extent such
+notices or this License are superseded by the Change License on or after the
+Change Date.
+
+6. No Warranty
+
+THE COVERED CODE IS PROVIDED "AS IS" AND LICENSOR MAKES NO WARRANTIES,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NONINFRINGEMENT. IN NO
+EVENT SHALL LICENSOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES ARISING IN ANY WAY OUT OF THE USE
+OF THE COVERED CODE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+7. Termination
+
+This License and the rights granted hereunder will terminate automatically if
+You fail to comply with any term(s) of this License. Upon termination, You
+must cease all use of the Covered Code and destroy all copies, except to the
+extent required by applicable law.
+
+8. Governing Law
+
+This License shall be governed by and construed in accordance with the laws
+of the jurisdiction in which Licensor is incorporated, without regard to its
+conflict of law provisions, unless otherwise required by mandatory law.
+
+9. Change License
+
+On the Change Date specified above, all rights in the Covered Code shall be
+governed by the Change License (Apache License, Version 2.0). From and after
+that date, the Covered Code shall be available under the terms of the Change
+License, and any provisions of this License that are inconsistent with the
+Change License shall be superseded by the Change License.
+
+10. Miscellaneous
+
+If any provision of this License is held to be unenforceable, that provision
+will be limited or eliminated to the minimum extent necessary so that this
+License will otherwise remain in full force and effect and enforceable.
+
+END OF BUSINESS SOURCE LICENSE 1.1
